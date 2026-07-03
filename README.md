@@ -1,5 +1,5 @@
 
-Shiny app accompanying the manuscript "Mining inflammation in human transcriptomes: A consensus signature accross diseases and tissues"
+Shiny app accompanying the manuscript "Cross-disease analysis identifies the inflammatome as a transcriptional program of inflammation" https://doi.org/10.1016/j.celrep.2025.116883 
 
 Available online: https://app-inflammation-explorer.cloud.sdu.dk
 
