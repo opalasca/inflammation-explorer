@@ -1,8 +1,6 @@
 
 Shiny app accompanying the manuscript "Cross-disease analysis identifies the inflammatome as a transcriptional program of inflammation" https://doi.org/10.1016/j.celrep.2025.116883 
 
-Available online: https://app-inflammation-explorer.cloud.sdu.dk
-
 Try the app locally by running the following code in R:
 
 ```
