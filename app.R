@@ -141,8 +141,8 @@ server <- function(input, output, session) {
   
   # Define example dataset choices
   example_datasets <- list(
-    "Park et. al, 2022, IgA nephropathy, RNA-Seq" = "https://raw.githubusercontent.com/opalasca/inflammatome_package_sandbox/main/data/test_datasets/02_GSE175759_IgAN_ctl.tsv",
-    "Bennike et. al, 2015, ulcerative colitis, proteomics" = "https://raw.githubusercontent.com/opalasca/inflammatome_package_sandbox/main/data/test_datasets/DE.res.UC.Andersen.raw.tsv"
+    "Park et. al, 2022, IgA nephropathy, RNA-Seq" = "data/test_datasets/02_GSE175759_IgAN_ctl.tsv",
+    "Bennike et. al, 2015, ulcerative colitis, proteomics" = "data/test_datasets/DE.res.UC.Andersen.raw.tsv"
   )
   
   # Reactive value to track whether example mode is active
