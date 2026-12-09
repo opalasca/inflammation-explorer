@@ -240,6 +240,8 @@ get_gene_sets <- function(keytype){
   #msigdb.markers = msigdb.markers[c(2,3,4)]
   
   top.100 = filter(ranked.list, Position <= 100)$ENSG.ID
+  top.2000 = filter(ranked.list, Position <= 2000)$ENSG.ID
+  
   go = dplyr::select(go, gs_name, gene)
   wp = dplyr::select(wp, gs_name, gene)
   reactome = dplyr::select(reactome, gs_name, gene)
@@ -247,6 +249,7 @@ get_gene_sets <- function(keytype){
   
   all.sets <- rbind(
     data.frame(gs_name = "Inflammation signature (top100)", gene = top.100) ,
+    data.frame(gs_name = "Inflammatome", gene = top.2000) ,
     data.frame(gs_name = "MSigDB hallmark inflammatory response", gene = msigdb),
     go,
     wp,
@@ -277,6 +280,8 @@ get_gene_sets <- function(keytype){
     #msigdb.markers = msigdb.markers[c(2,3,4)]
     
     top.100 = filter(ranked.list.entrez.symbol, Position <= 100)$ENTREZID
+    top.2000 = filter(ranked.list.entrez.symbol, Position <= 2000)$ENTREZID
+    
     go = dplyr::select(go, gs_name, gene)
     wp = dplyr::select(wp, gs_name, gene)
     reactome = dplyr::select(reactome, gs_name, gene)
@@ -284,6 +289,7 @@ get_gene_sets <- function(keytype){
     
     all.sets <- rbind(
       data.frame(gs_name = "Inflammation signature (top100)", gene = top.100) ,
+      data.frame(gs_name = "Inflammatome", gene = top.2000) ,
       data.frame(gs_name = "MSigDB hallmark inflammatory response", gene = msigdb),
       go,
       wp,
@@ -326,7 +332,7 @@ run_gsea_cluster_profiler <- function(data, gene_sets, sorting_value_col_name) {
     ranked_gene_list, 
     TERM2GENE = gene_sets, 
     minGSSize = 0, 
-    maxGSSize = 2000, 
+    maxGSSize = 3000, 
     pvalueCutoff = 10,
     eps = 0
   )
@@ -418,7 +424,7 @@ run_gsea <- function(data, gene_sets, sorting_value_col_name) {
     pathways = pathways,
     stats = ranked_gene_list,
     minSize = 1, 
-    maxSize = 2000,
+    maxSize = 3000,
     #nperm = 1000 # Reduce permutations if needed to save memory
   )
   
@@ -441,7 +447,7 @@ run_gsea <- function(data, gene_sets, sorting_value_col_name) {
       Description == "REACTOME_INTERFERON_SIGNALING" ~ "REACTOME: IFN signaling",                                   
       Description == "WP_INFLAMMATORY_RESPONSE_PATHWAY" ~ "WP: Inflammatory response pathway",                                 
       Description == "Inflammation signature (top100)" ~ "Inflammation signature", 
-      Description == "Inflammation signature" ~ "Inflammation signature",                                            
+      Description == "Inflammatome" ~ "Inflammatome (top 2000)",                                            
       Description == "MSigDB hallmark inflammatory response" ~ "MSigDB: Hallmark inflammatory response",                             
       Description == "GOBP_INFLAMMATORY_RESPONSE" ~ "GOBP: Inflammatory response",                                         
       Description == "REACTOME_INFLAMMASOMES" ~ "REACTOME: Inflammasomes",                                             
